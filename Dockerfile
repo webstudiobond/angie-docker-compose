@@ -1,4 +1,4 @@
-FROM docker.angie.software/angie:1.12.5@sha256:79d5f44d7a77b0c9a8f09f636572c54f91fd68f35882eaf2bb80d422299b7f74 AS donor
+FROM docker.angie.software/angie:1.12.6@sha256:87b170fc57f8a8d8bb9573d5ef9fe2c2fa3f4a0a7b8fead65bcf39507e84cdda AS donor
 
 FROM donor AS runtime-extractor
 
