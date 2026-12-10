@@ -38,7 +38,9 @@ main() {
 
   check_deps
 
-  if ! docker inspect -f '{{.State.Running}}' "${CONTAINER_NAME}" 2>/dev/null | grep -q "true"; then
+  local running
+  running="$(docker inspect -f '{{.State.Running}}' "${CONTAINER_NAME}" 2>/dev/null || true)"
+  if [[ ${running} != "true" ]]; then
     die "container '${CONTAINER_NAME}' is not running"
   fi
 

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
 set -euo pipefail
+shopt -s inherit_errexit
 [[ ${TRACE:-0} == "1" ]] && set -x
 
 PATH="${PATH}:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
@@ -52,7 +53,7 @@ cleanup() {
 check_deps() {
   local missing=()
   local cmd
-  for cmd in curl awk docker chown chmod mv wc grep flock logger; do
+  for cmd in curl awk docker chown chmod mv wc flock logger; do
     command -v "${cmd}" >/dev/null 2>&1 || missing+=("${cmd}")
   done
   if [[ ${#missing[@]} -gt 0 ]]; then
@@ -84,7 +85,9 @@ fetch_and_write() {
 }
 
 reload_container() {
-  if ! docker inspect -f '{{.State.Running}}' "${CONTAINER_NAME}" 2>/dev/null | grep -q "true"; then
+  local running
+  running="$(docker inspect -f '{{.State.Running}}' "${CONTAINER_NAME}" 2>/dev/null || true)"
+  if [[ ${running} != "true" ]]; then
     log "Container ${CONTAINER_NAME} is not running. Configuration saved, reload skipped."
     return
   fi

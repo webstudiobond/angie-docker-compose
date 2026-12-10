@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+shopt -s inherit_errexit
 
 function set_up() {
   set -euo pipefail
