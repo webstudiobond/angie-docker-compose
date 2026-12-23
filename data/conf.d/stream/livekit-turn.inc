@@ -1,5 +1,5 @@
 # Deployment checklist:
-# - Replace 'matrix-rtc.example.com' with your MatrixRTC / LiveKit TURN FQDN (matching turn.domain in livekit.yaml, domains/matrix-rtc.conf, and LIVEKIT_URL).
+# - Replace 'matrix-rtc.example.com' with your MatrixRTC / LiveKit TURN FQDN (matching turn.domain in livekit.yaml, domains/matrix-rtc.conf, and [global.livekit].url in tuwunel_secret_config.toml).
 # - Ensure this FQDN is DNS-only (not proxied through Cloudflare) so port 5349/tcp reaches Angie directly.
 # - Replace 'matrix_rtc' with the exact acme_client identifier from domains/matrix-rtc.conf.
 # - Replace 'matrix_livekit_turn_backend' with a unique upstream pool name if running multiple instances.
